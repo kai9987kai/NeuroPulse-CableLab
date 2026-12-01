@@ -5568,6 +5568,10 @@ block 400ms off
                 if (!Number.isFinite(h) || h <= 0 || h > 0.1) throw new Error("Sandbox dt must lie in (0, 0.1] ms");
                 const actualSteps = Math.ceil((settle + measure) / h);
                 if (actualSteps * len > 120000000) throw new Error("Experiment exceeds the sandbox computation limit");
+                // Integrate to exactly settle+measure: shrink the step so actualSteps*h equals the requested horizon
+                // (a quantised dt that does not divide the horizon previously ended runs at different times).
+                const requestedDt = h;
+                h = (settle + measure) / actualSteps;
                 // Float64 reduces roundoff for numerical convergence comparisons.
                 const xs = {
                     V: initial ? Float64Array.from(initial.V) : new Float64Array(len).fill(Vrest),
@@ -5658,7 +5662,7 @@ block 400ms off
                         if(!Number.isFinite(xs.V[i])||Math.abs(xs.V[i])>1000) throw new Error(`Sandbox unstable at t=${(t*h).toFixed(3)} ms; use a smaller dt`);
                     }
                 }
-                return {spikes, voltage:Array.from(xs.V), probeVoltage:xs.V[probe], state:xs, steps:actualSteps, dt:h, current, duration:measure, method};
+                return {spikes, voltage:Array.from(xs.V), probeVoltage:xs.V[probe], state:xs, steps:actualSteps, dt:h, requestedDt, current, duration:measure, method};
             }
             function runNumericalSelfTests() {
                 const tests=[];
