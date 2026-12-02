@@ -13,6 +13,14 @@
 
 The separately extracted `engine.reference.js` is a source reference for review. It is **already embedded in `index.html`**; do not load it a second time or replace it with `original/temp_older.js`.
 
+## First experiment: compare two numerical step sizes
+
+1. Open the workbench and run a stimulus with the existing cable settings. Use the kymograph to see how voltage evolves along the simulated cable, and the probe trace to inspect a single location over time.
+2. Open **Scientific Verification** and run **Compare dt / dt÷2**. It compares final voltage snapshots from isolated RK4 runs at two step sizes. It does not compare full trajectories or validate the model against real physiology.
+3. Export a report JSON or live trace CSV. If you file a reproducibility issue, include the browser, integrator, step size, cable settings and what changed. Share only synthetic runs, not personal or clinical data.
+
+The most useful places to begin are [Run](#run) for setup, [Verification](#verification-16-october-2026) for recorded test coverage, and [Mathematical model and important limits](#mathematical-model-and-important-limits) for what the results can and cannot establish.
+
 ## Preservation analysis
 
 The primary feature baseline is the **complete 5,844-line HTML attachment** (not the independent 2,934-line JavaScript file, which is older and lacks substantial later functionality). The historic full HTML included 243 unique element IDs and 124 HTML inputs/buttons/selects/textareas. This release retains all 243 IDs and increases the interactive input/control count to 134; 15 original canvas elements remain present. The prior page had a fatal initial-render error and malformed panel nesting, so merely comparing screenshots to it was not sufficient.
